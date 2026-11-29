@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bulletxtechnologies.teenschat.kx7m",
+      "sha256_cert_fingerprints": [
+        "3C:25:45:E2:40:43:EB:FC:39:E5:89:83:EB:4A:01:1E:DB:48:4B:55:A4:BD:86:58:5D:C1:DA:B1:C8:0D:28:AC"
+      ]
+    }
+  }
+]
