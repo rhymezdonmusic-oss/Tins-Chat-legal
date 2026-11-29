@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin's Chat — Legal &amp; Safety Center | BULLET X TECHNOLOGIES</title>
+  <style>
+    :root {
+      --bg: #0a0c18;
+      --surface: #12172b;
+      --border: rgba(0, 229, 255, 0.18);
+      --text: #f3f6ff;
+      --muted: #a7b3d1;
+      --cyan: #00e5ff;
+      --violet: #7c4dff;
+      --emerald: #10b981;
+      --rose: #fb7185;
+      interpolate-size: allow-keywords;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(124,77,255,0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(0,229,255,0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    p { color: var(--muted); margin: 0 0 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .tile {
+      display: block;
+      text-decoration: none;
+      background: rgba(10, 12, 24, 0.72);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .tile:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .tile h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0,229,255,0.12);
+      border: 1px solid rgba(0,229,255,0.35);
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .faq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .faq-header h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--text);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: rgba(10, 12, 24, 0.72);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 14px 16px;
+      overflow: hidden;
+      transition:
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+    }
+    details.faq-item[open] {
+      border-color: var(--cyan);
+    }
+    details.faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-4px);
+      transition:
+        block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        content-visibility 0.32s allow-discrete;
+    }
+    details.faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+      transform: rotate(180deg);
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      transition:
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details.faq-item a {
+      color: var(--cyan);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      details.faq-item,
+      details.faq-item::details-content,
+      details.faq-item summary::after,
+      details.faq-item p {
+        transition: none !important;
+      }
+    }
+    .faq-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .tag-feature {
+      background: rgba(0,229,255,0.14);
+      color: var(--cyan);
+    }
+    .tag-safety {
+      background: rgba(16,185,129,0.15);
+      color: var(--emerald);
+    }
+    .faq-search {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(10, 12, 24, 0.85);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .faq-search:focus {
+      border-color: var(--cyan);
+    }
+    .faq-feedback {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .faq-feedback p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .feedback-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .feedback-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .feedback-btn:hover {
+      background: rgba(0,229,255,0.12);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .feedback-btn.active-yes {
+      background: rgba(16,185,129,0.2);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .feedback-btn.active-no {
+      background: rgba(251,113,133,0.2);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .feedback-thanks {
+      font-size: 14px;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="deepLinkCard" style="display: none; border-color: rgba(0, 229, 255, 0.5);">
+      <div class="badge">TIN'S CHAT SHARE LINK</div>
+      <h1 id="deepLinkTitle" style="font-size: 24px;">Shared on Tin's Chat</h1>
+      <p id="deepLinkSubtitle">Tap below to open this shared item directly in the Tin's Chat Android app.</p>
+      <a class="contact" id="deepLinkOpenBtn" href="teenschat://">Open in Tin's Chat App</a>
+    </div>
+
+    <div class="card">
+      <div class="badge">BULLET X TECHNOLOGIES</div>
+      <h1>Tin's Chat — Legal &amp; Safety Center</h1>
+      <p>Official privacy, community terms, child safety standards, copyright notice, and account deletion documentation for Tin's Chat.</p>
+      <a class="contact" href="mailto:tinschatsupport@gmail.com">Contact Support &amp; Legal: tinschatsupport@gmail.com</a>
+
+      <div class="grid">
+        <a class="tile" href="./privacy.html">
+          <h2>Privacy Policy</h2>
+          <p>What data Tin's Chat collects, transport security, permissions, and your data rights.</p>
+        </a>
+        <a class="tile" href="./terms.html">
+          <h2>Terms &amp; Community Rules</h2>
+          <p>13+ age eligibility, acceptable use, content license, and moderation rules.</p>
+        </a>
+        <a class="tile" href="./child-safety.html">
+          <h2>Child Safety (CSAE)</h2>
+          <p>Zero-tolerance standards against CSAM/CSAE, reporting, and minor protections.</p>
+        </a>
+        <a class="tile" href="./dmca.html">
+          <h2>Copyright &amp; DMCA</h2>
+          <p>Intellectual property rules and how to submit a copyright takedown request.</p>
+        </a>
+        <a class="tile" href="./license.html">
+          <h2>Software License &amp; EULA</h2>
+          <p>End-user app license, restrictions, and third-party open-source attributions.</p>
+        </a>
+        <a class="tile" href="./delete-account.html">
+          <h2>Account &amp; Data Deletion</h2>
+          <p>How to permanently delete your Tin's Chat account in-app or by web request.</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="card" id="faq">
+      <div class="faq-header">
+        <div>
+          <div class="badge">Help &amp; FAQ</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <p>Quick answers about using Tin's Chat features, privacy controls, and safety tools.</p>
+
+      <input type="text" id="faqSearch" class="faq-search" placeholder="Search FAQs (e.g. security, custom background, report)..." />
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span><span class="faq-tag tag-feature">Features</span>What can I do on Tin's Chat?</span></summary>
+          <p>Tin's Chat lets you send 1:1 direct messages, join group chats and channels, share community posts and status updates, watch V&amp;I video clips, broadcast Global Shoutouts, and make HD voice and video calls with instant push alerts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-feature">Features</span>Can I customize backgrounds in chats, groups, and channels?</span></summary>
+          <p>Yes. Open the wallpaper picker inside any chat, group, or channel menu to choose a preset or custom photo background and adjust dimming—or set a global default chat wallpaper in <strong>Settings &rarr; Appearance</strong>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-feature">Features</span>Why does Tin's Chat use Google Sign-In?</span></summary>
+          <p>Google Sign-In protects your account without extra passwords, keeps your profile and friend connections synced across sessions, and requires confirming you are 13+ and agree to our <a href="./terms.html">Terms</a> and <a href="./privacy.html">Privacy Policy</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Safety</span>Are my chats and calls secure?</span></summary>
+          <p>All network traffic between Tin's Chat and cloud servers is encrypted in transit via HTTPS/TLS, and voice/video call streams use encrypted WebRTC transport. Server-stored chats are protected by authenticated access rules, though you should avoid sharing highly sensitive passwords or financial secrets.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Safety</span>How can I control who messages, calls, or follows me?</span></summary>
+          <p>In <strong>Settings &rarr; Privacy &amp; Safety</strong>, you can enable a <strong>Private Account</strong> (requiring follower approval), set who can send you DMs, Calls, or <code>@mentions</code> (Everyone, Friends, or Nobody), turn off profile discoverability, and hide your online status or read receipts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Safety</span>How do I block someone or filter unwanted words?</span></summary>
+          <p>You can block any user from their profile or chat menu to immediately stop messages and calls from them. You can also add keywords to <strong>Muted Words</strong> in Settings to automatically hide unwanted terms across your experience.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Safety</span>How do I lock the app on my device?</span></summary>
+          <p>Enable <strong>App Lock</strong> in Settings to require your device biometrics or a local PIN whenever Tin's Chat opens. Your PIN is salted and hashed on your device, and you can also enable <strong>Screen Security</strong> to prevent screenshots inside the app.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Safety</span>How do I report abuse, child safety risks, or copyright violations?</span></summary>
+          <p>Tap <strong>Report</strong> (flag icon) on any user profile, chat room, message, community post, V&amp;I clip, status update, or comment and select a category—including Harassment, Spam, <strong>Child Safety / Minor Risk</strong>, or <strong>Copyright / DMCA</strong> (with an option to block the user immediately). For urgent safety or DMCA inquiries, email <a href="mailto:tinschatsupport@gmail.com">tinschatsupport@gmail.com</a>. Read our <a href="./child-safety.html">Child Safety Standards</a> for more details.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span><span class="faq-tag tag-safety">Privacy</span>How do I export my data or permanently delete my account?</span></summary>
+          <p>Open <strong>Settings &rarr; Account &amp; Data</strong> inside Tin's Chat to export your account summary or tap <strong>Delete Account Permanently</strong>. If you have already uninstalled the app, follow the steps on our <a href="./delete-account.html">Account Deletion page</a>.</p>
+        </details>
+      </div>
+
+      <div class="faq-feedback" id="faqFeedbackSection">
+        <p>Was this helpful?</p>
+        <div class="feedback-buttons" id="feedbackButtons">
+          <button type="button" class="feedback-btn" id="btnYes">&#128077; Yes</button>
+          <button type="button" class="feedback-btn" id="btnNo">&#128078; No</button>
+        </div>
+        <div id="feedbackMessage" style="display: none;" class="feedback-thanks"></div>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 BULLET X TECHNOLOGIES. All rights reserved.</footer>
+  </div>
+  <script>
+    (function () {
+      var supportsNativeDetails = false;
+      try {
+        supportsNativeDetails =
+          typeof CSS !== "undefined" &&
+          CSS.supports("interpolate-size", "allow-keywords") &&
+          CSS.supports("selector(::details-content)");
+      } catch (e) {
+        supportsNativeDetails = false;
+      }
+      var reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (supportsNativeDetails || reducedMotion) return;
+
+      document.querySelectorAll("details.faq-item").forEach(function (details) {
+        var summary = details.querySelector("summary");
+        var content = details.querySelector("p");
+        if (!summary) return;
+
+        var state = "idle";
+        var finishTimer = null;
+
+        function clearTimers() {
+          if (finishTimer) {
+            clearTimeout(finishTimer);
+            finishTimer = null;
+          }
+          details.removeEventListener("transitionend", onTransitionEnd);
+        }
+
+        function resetStyles(shouldClose) {
+          clearTimers();
+          if (shouldClose) details.open = false;
+          details.style.height = "";
+          if (content) {
+            content.style.opacity = "";
+            content.style.transform = "";
+          }
+          state = "idle";
+        }
+
+        var pendingClose = false;
+        function onTransitionEnd(ev) {
+          if (ev.target !== details || ev.propertyName !== "height") return;
+          resetStyles(pendingClose);
+        }
+
+        function scheduleEnd(shouldClose) {
+          pendingClose = shouldClose;
+          details.addEventListener("transitionend", onTransitionEnd);
+          finishTimer = setTimeout(function () {
+            resetStyles(shouldClose);
+          }, 360);
+        }
+
+        summary.addEventListener("click", function (e) {
+          e.preventDefault();
+          clearTimers();
+
+          if (details.open && state !== "closing") {
+            state = "closing";
+            var startHeight = details.offsetHeight;
+            var cs = getComputedStyle(details);
+            var endHeight =
+              summary.offsetHeight +
+              parseFloat(cs.paddingTop) +
+              parseFloat(cs.paddingBottom) +
+              parseFloat(cs.borderTopWidth) +
+              parseFloat(cs.borderBottomWidth);
+
+            details.style.height = startHeight + "px";
+            if (content) {
+              content.style.opacity = "1";
+              content.style.transform = "translateY(0)";
+            }
+            details.offsetHeight;
+            details.style.height = endHeight + "px";
+            if (content) {
+              content.style.opacity = "0";
+              content.style.transform = "translateY(-4px)";
+            }
+            scheduleEnd(true);
+          } else {
+            state = "opening";
+            var closedHeight = details.offsetHeight;
+            details.open = true;
+            details.style.height = "auto";
+            var openHeight = details.offsetHeight;
+            details.style.height = closedHeight + "px";
+            if (content) {
+              content.style.opacity = "0";
+              content.style.transform = "translateY(-4px)";
+            }
+            details.offsetHeight;
+            details.style.height = openHeight + "px";
+            if (content) {
+              content.style.opacity = "1";
+              content.style.transform = "translateY(0)";
+            }
+            scheduleEnd(false);
+          }
+        });
+      });
+
+      // FAQ Search filter
+      var searchInput = document.getElementById("faqSearch");
+      if (searchInput) {
+        searchInput.addEventListener("input", function (e) {
+          var query = e.target.value.toLowerCase().trim();
+          document.querySelectorAll("details.faq-item").forEach(function (item) {
+            var text = item.textContent.toLowerCase();
+            if (text.indexOf(query) !== -1) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+              if (item.open) item.open = false;
+            }
+          });
+        });
+      }
+
+      // FAQ Sentiment Feedback
+      var btnYes = document.getElementById("btnYes");
+      var btnNo = document.getElementById("btnNo");
+      var feedbackMsg = document.getElementById("feedbackMessage");
+      if (btnYes && btnNo && feedbackMsg) {
+        btnYes.addEventListener("click", function () {
+          btnYes.classList.add("active-yes");
+          btnNo.style.opacity = "0.5";
+          btnNo.style.pointerEvents = "none";
+          btnYes.style.pointerEvents = "none";
+          feedbackMsg.style.display = "block";
+          feedbackMsg.style.color = "var(--emerald)";
+          feedbackMsg.textContent = "Thank you for your feedback! We're glad this was helpful.";
+        });
+        btnNo.addEventListener("click", function () {
+          btnNo.classList.add("active-no");
+          btnYes.style.opacity = "0.5";
+          btnYes.style.pointerEvents = "none";
+          btnNo.style.pointerEvents = "none";
+          feedbackMsg.style.display = "block";
+          feedbackMsg.style.color = "var(--rose)";
+          feedbackMsg.textContent = "Thank you for your feedback! Please email tinschatsupport@gmail.com if you need further assistance.";
+        });
+      }
+
+      // Shared deep link banner for ?content=, ?update=, ?user=, ?join=, ?room=
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var targetUrl = "";
+        var titleText = "Shared on Tin's Chat";
+        var subText = "Tap below to open this shared item directly in Tin's Chat.";
+        if (params.get("content")) {
+          targetUrl = "teenschat://content/" + encodeURIComponent(params.get("content"));
+          titleText = "Shared Post or V&I Clip";
+        } else if (params.get("update")) {
+          targetUrl = "teenschat://update/" + encodeURIComponent(params.get("update"));
+          titleText = "Shared Status Update";
+        } else if (params.get("user")) {
+          var handle = params.get("handle");
+          targetUrl = "teenschat://user/" + encodeURIComponent(params.get("user")) + (handle ? "?handle=" + encodeURIComponent(handle) : "");
+          titleText = handle ? ("@" + handle + " on Tin's Chat") : "Tin's Chat Profile";
+        } else if (params.get("join")) {
+          targetUrl = "teenschat://join/" + encodeURIComponent(params.get("join"));
+          titleText = "Chat / Channel Invite (" + params.get("join") + ")";
+        } else if (params.get("room")) {
+          targetUrl = "teenschat://room/" + encodeURIComponent(params.get("room"));
+          titleText = "Tin's Chat Room";
+        }
+        if (targetUrl) {
+          var dlCard = document.getElementById("deepLinkCard");
+          var dlTitle = document.getElementById("deepLinkTitle");
+          var dlSub = document.getElementById("deepLinkSubtitle");
+          var dlBtn = document.getElementById("deepLinkOpenBtn");
+          if (dlCard && dlTitle && dlSub && dlBtn) {
+            dlTitle.textContent = titleText;
+            dlSub.textContent = subText;
+            dlBtn.href = targetUrl;
+            dlCard.style.display = "block";
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
